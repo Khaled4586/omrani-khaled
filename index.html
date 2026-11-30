@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omrani Khaled Tech</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#17233b}
+header{background:#101d38;color:white;padding:28px 16px;text-align:center}
+header h1{margin:8px 0;font-size:28px}
+header p{color:#c8d7ef}
+nav{background:#172b50;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:8px;display:inline-block}
+button{background:#13a5c7;color:white;border:0;padding:11px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
+.hero{background:linear-gradient(120deg,#102b54,#087f9e);color:white;text-align:center;padding:55px 18px}
+.hero h2{font-size:30px}
+.container{max-width:950px;margin:25px auto;padding:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:white;padding:22px;border-radius:14px;box-shadow:0 3px 14px #00000010}
+.card .emoji{font-size:38px}
+.card h3{color:#087f9e}
+.card a{color:#087f9e}
+footer{background:#101d38;color:white;text-align:center;padding:25px;margin-top:35px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Omrani Khaled Tech</h1>
+<p id="tagline">التكنولوجيا بين يديك، والمستقبل يبدأ اليوم</p>
+<button onclick="toggleLanguage()" id="langButton">English</button>
+</header>
+
+<nav>
+<a href="#ai" id="nav1">الذكاء الاصطناعي</a>
+<a href="#world" id="nav2">أخبار العالم</a>
+<a href="#apps" id="nav3">التطبيقات</a>
+<a href="#ideas" id="nav4">أفكار مستقبلية</a>
+</nav>
+
+<section class="hero">
+<h2 id="heroTitle">اكتشف عالم التكنولوجيا</h2>
+<p id="heroText">معرفة جديدة، أدوات ذكية، وأفكار تصنع المستقبل.</p>
+</section>
+
+<main class="container">
+<div class="cards">
+
+<section class="card" id="ai">
+<div class="emoji">🤖</div>
+<h3 id="aiTitle">الذكاء الاصطناعي</h3>
+<p id="aiText">تعرف على أدوات الذكاء الاصطناعي وكيف تستفيد منها في حياتك وعملك.</p>
+</section>
+
+<section class="card" id="world">
+<div class="emoji">🌍</div>
+<h3 id="worldTitle">أخبار العالم</h3>
+<p id="worldText">تابع أهم الأحداث والتطورات حول العالم بمعلومات موثوقة.</p>
+</section>
+
+<section class="card" id="apps">
+<div class="emoji">📱</div>
+<h3 id="appsTitle">التطبيقات المفيدة</h3>
+<p id="appsText">اكتشف تطبيقات الهاتف والأدوات الرقمية التي تسهّل حياتك.</p>
+</section>
+
+<section class="card" id="ideas">
+<div class="emoji">💡</div>
+<h3 id="ideasTitle">أفكار مستقبلية</h3>
+<p id="ideasText">استكشف الاختراعات والابتكارات التي قد تغير عالمنا.</p>
+</section>
+
+</div>
+</main>
+
+<footer>
+<p>© 2026 Omrani Khaled Tech</p>
+<p id="footerText">شكرًا لزيارتكم — تابعونا للمزيد من المعرفة.</p>
+</footer>
+
+<script>
+let english=false;
+function toggleLanguage(){
+english=!english;
+document.documentElement.lang=english?"en":"ar";
+document.documentElement.dir=english?"ltr":"rtl";
+const words={
+tagline:["التكنولوجيا بين يديك، والمستقبل يبدأ اليوم","Technology in your hands, the future starts today"],
+langButton:["English","العربية"],
+nav1:["الذكاء الاصطناعي","Artificial Intelligence"],
+nav2:["أخبار العالم","World News"],
+nav3:["التطبيقات","Useful Apps"],
+nav4:["أفكار مستقبلية","Future Ideas"],
+heroTitle:["اكتشف عالم التكنولوجيا","Discover the World of Technology"],
+heroText:["معرفة جديدة، أدوات ذكية، وأفكار تصنع المستقبل.","New knowledge, smart tools, and ideas shaping the future."],
+aiTitle:["الذكاء الاصطناعي","Artificial Intelligence"],
+aiText:["تعرف على أدوات الذكاء الاصطناعي وكيف تستفيد منها في حياتك وعملك.","Discover AI tools and how to use them in your life and work."],
+worldTitle:["أخبار العالم","World News"],
+worldText:["تابع أهم الأحداث والتطورات حول العالم بمعلومات موثوقة.","Follow important events and developments around the world."],
+appsTitle:["التطبيقات المفيدة","Useful Apps"],
+appsText:["اكتشف تطبيقات الهاتف والأدوات الرقمية التي تسهّل حياتك.","Discover mobile apps and digital tools that make life easier."],
+ideasTitle:["أفكار مستقبلية","Future Ideas"],
+ideasText:["استكشف الاختراعات والابتكارات التي قد تغير عالمنا.","Explore inventions and innovations that may change our world."],
+footerText:["شكرًا لزيارتكم — تابعونا للمزيد من المعرفة.","Thank you for visiting — follow us for more knowledge."]
+};
+for(const id in words)document.getElementById(id).textContent=words[id][english?1:0];
+}
+</script>
+</body>
+</html>
