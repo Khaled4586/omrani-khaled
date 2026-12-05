@@ -1,158 +1,563 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head> <meta name="google-site-verification" content="Xpj1rcnefn5B67MicIOE99CWkqULuJYPhljkuG8efjc" />
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Omrani Khaled Tech</title>
+<meta name="google-site-verification" content="Xpj1rcnefn5B67MicIOE99CWkqULuJYPhljkuG8efjc">
+<meta name="description" content="Omrani Khaled Tech - موقع ألعاب مجانية وممتعة">
+<title>Omrani Khaled Tech | ألعاب مجانية</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#17233b}
-header{background:#101d38;color:white;padding:28px 16px;text-align:center}
-header h1{margin:8px 0;font-size:28px}
-header p{color:#c8d7ef}
-nav{background:#172b50;padding:14px;text-align:center}
-nav a{color:white;text-decoration:none;margin:8px;display:inline-block}
-button{background:#13a5c7;color:white;border:0;padding:11px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
-.hero{background:linear-gradient(120deg,#102b54,#087f9e);color:white;text-align:center;padding:55px 18px}
-.hero h2{font-size:30px}
-.container{max-width:950px;margin:25px auto;padding:12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:white;padding:22px;border-radius:14px;box-shadow:0 3px 14px #00000010}
-.card .emoji{font-size:38px}
-.card h3{color:#087f9e}
-.card a{color:#087f9e}
-footer{background:#101d38;color:white;text-align:center;padding:25px;margin-top:35px}
+body{
+ margin:0;
+ font-family:Arial,Tahoma,sans-serif;
+ background:#0f172a;
+ color:#fff;
+ text-align:center
+}
+header{
+ background:linear-gradient(135deg,#2563eb,#7c3aed);
+ padding:25px 10px
+}
+header h1{margin:0;font-size:28px}
+header p{margin:10px 0 0}
+nav{
+ background:#1e293b;
+ padding:12px;
+ position:sticky;
+ top:0;
+ z-index:10
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:8px;
+ font-weight:bold
+}
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:20px
+}
+.games{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px
+}
+.card{
+ background:#1e293b;
+ padding:20px;
+ border-radius:15px;
+ border:1px solid #334155;
+ transition:.2s
+}
+.card:hover{transform:translateY(-4px);background:#263449}
+.card h3{font-size:21px}
+.card p{color:#cbd5e1}
+button{
+ background:#2563eb;
+ color:white;
+ border:0;
+ padding:12px 20px;
+ border-radius:10px;
+ cursor:pointer;
+ font-size:16px;
+ margin:5px
+}
+button:hover{background:#1d4ed8}
+.game{
+ display:none;
+ background:#1e293b;
+ padding:20px;
+ margin:20px auto;
+ border-radius:15px;
+ max-width:600px
+}
+.game.active{display:block}
+.back{background:#475569}
+#board2048{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:7px;
+ background:#475569;
+ padding:7px;
+ border-radius:10px;
+ max-width:350px;
+ margin:15px auto
+}
+.tile{
+ background:#cbd5e1;
+ color:#111827;
+ height:65px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:6px;
+ font-size:24px;
+ font-weight:bold
+}
+.tile.filled{background:#fbbf24}
+canvas{
+ background:#020617;
+ border:2px solid #475569;
+ max-width:100%;
+ border-radius:10px
+}
+input{
+ padding:12px;
+ border-radius:8px;
+ border:0;
+ font-size:18px;
+ max-width:100%
+}
+#xo{
+ display:grid;
+ grid-template-columns:repeat(3,90px);
+ gap:5px;
+ justify-content:center;
+ margin:20px
+}
+.xocell{
+ height:90px;
+ font-size:35px;
+ background:#334155
+}
+#memory{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+ max-width:350px;
+ margin:auto
+}
+.mem{
+ height:65px;
+ font-size:25px;
+ background:#475569
+}
+footer{
+ background:#1e293b;
+ padding:25px;
+ margin-top:30px;
+ color:#cbd5e1
+}
 </style>
 </head>
-<body> <img src="file_000000001f88821089aa0db210f36caf.png" alt="Omrani Khaled Tech" style="width:100%; max-width:900px; height:auto;">
+
+<body>
 
 <header>
 <h1>Omrani Khaled Tech</h1>
-<p id="tagline">التكنولوجيا بين يديك، والمستقبل يبدأ اليوم</p>
-<button onclick="toggleLanguage()" id="langButton">English</button>
+<p>مرحبًا بك في عالم الألعاب المجانية</p>
+<p>العب واستمتع مباشرة من هاتفك</p>
 </header>
 
 <nav>
-<a href="#ai" id="nav1">الذكاء الاصطناعي</a>
-<a href="#world" id="nav2">أخبار العالم</a>
-<a href="#apps" id="nav3">التطبيقات</a>
-<a href="#ideas" id="nav4">أفكار مستقبلية</a>
+<a href="#home">الرئيسية</a>
+<a href="#games">الألعاب</a>
+<a href="#about">حول الموقع</a>
 </nav>
 
-<section class="hero">
-<h2 id="heroTitle">اكتشف عالم التكنولوجيا</h2>
-<p id="heroText">معرفة جديدة، أدوات ذكية، وأفكار تصنع المستقبل.</p>
-</section>
+<div class="container" id="home">
+<h2>اختر لعبتك</h2>
+<p>مجموعة من الألعاب الممتعة لجميع الأعمار</p>
 
-<main class="container">
-<div class="cards">
+<div class="games" id="games">
 
-<section class="card" id="ai">
-<div class="emoji">🤖</div>
-<h3 id="aiTitle">الذكاء الاصطناعي</h3>
-<p id="aiText">تعرف على أدوات الذكاء الاصطناعي وكيف تستفيد منها في حياتك وعملك.</p>
-</section>
+<div class="card">
+<h3>♟️ الشطرنج</h3>
+<p>لعبة الشطرنج الكلاسيكية</p>
+<button onclick="openChess()">العب الآن</button>
+</div>
 
-<section class="card" id="world">
-<div class="emoji">🌍</div>
-<h3 id="worldTitle">أخبار العالم</h3>
-<p id="worldText">تابع أهم الأحداث والتطورات حول العالم بمعلومات موثوقة.</p>
-</section>
+<div class="card">
+<h3>🔢 2048</h3>
+<p>ادمج الأرقام للوصول إلى 2048</p>
+<button onclick="showGame('g2048');init2048()">العب الآن</button>
+</div>
 
-<section class="card" id="apps">
-<div class="emoji">📱</div>
-<h3 id="appsTitle">التطبيقات المفيدة</h3>
-<p id="appsText">اكتشف تطبيقات الهاتف والأدوات الرقمية التي تسهّل حياتك.</p>
-</section>
+<div class="card">
+<h3>🐍 الثعبان</h3>
+<p>اجمع الطعام وتجنب الاصطدام</p>
+<button onclick="showGame('snake');startSnake()">العب الآن</button>
+</div>
 
-<section class="card" id="ideas">
-<div class="emoji">💡</div>
-<h3 id="ideasTitle">أفكار مستقبلية</h3>
-<p id="ideasText">استكشف الاختراعات والابتكارات التي قد تغير عالمنا.</p>
-</section>
+<div class="card">
+<h3>❌ XO</h3>
+<p>تحدى صديقك في لعبة إكس أو</p>
+<button onclick="showGame('xo');resetXO()">العب الآن</button>
+</div>
+
+<div class="card">
+<h3>🧠 الذاكرة</h3>
+<p>اعثر على الصور المتطابقة</p>
+<button onclick="showGame('memory');initMemory()">العب الآن</button>
+</div>
+
+<div class="card">
+<h3>✊ حجر ورقة مقص</h3>
+<p>تحدى الكمبيوتر</p>
+<button onclick="showGame('rps')">العب الآن</button>
+</div>
+
+<div class="card">
+<h3>🎯 تخمين الرقم</h3>
+<p>خمن الرقم الصحيح من 1 إلى 100</p>
+<button onclick="showGame('guess');newGuess()">العب الآن</button>
+</div>
+
+<div class="card">
+<h3>🧱 كسر الطوب</h3>
+<p>حرك المضرب واهدم الطوب</p>
+<button onclick="showGame('brick');startBrick()">العب الآن</button>
+</div>
 
 </div>
-</main>
+</div>
+
+<!-- Chess -->
+<div class="game" id="chess">
+<h2>♟️ الشطرنج</h2>
+<p>لعبة شطرنج عبر الإنترنت</p>
+<button onclick="window.open('https://lichess.org','_blank')">افتح لعبة الشطرنج</button>
+<button class="back" onclick="home()">رجوع</button>
+</div>
+
+<!-- 2048 -->
+<div class="game" id="g2048">
+<h2>2048</h2>
+<p>استخدم الأسهم أو الأزرار لتحريك الأرقام</p>
+<div id="board2048"></div>
+<p id="score2048">النقاط: 0</p>
+<button onclick="move2048('up')">⬆️</button><br>
+<button onclick="move2048('right')">➡️</button>
+<button onclick="move2048('down')">⬇️</button>
+<button onclick="move2048('left')">⬅️</button>
+<button onclick="init2048()">إعادة اللعب</button>
+<button class="back" onclick="home()">رجوع</button>
+</div>
+
+<!-- Snake -->
+<div class="game" id="snake">
+<h2>🐍 الثعبان</h2>
+<canvas id="snakeCanvas" width="300" height="300"></canvas>
+<p id="snakeScore">النقاط: 0</p>
+<button onclick="startSnake()">ابدأ من جديد</button>
+<button class="back" onclick="stopSnake();home()">رجوع</button>
+<p>التحكم بالأسهم أو الأزرار</p>
+<button onclick="snakeDir='up'">⬆️</button><br>
+<button onclick="snakeDir='right'">➡️</button>
+<button onclick="snakeDir='down'">⬇️</button>
+<button onclick="snakeDir='left'">⬅️</button>
+</div>
+
+<!-- XO -->
+<div class="game" id="xo">
+<h2>❌ لعبة XO</h2>
+<p id="xoStatus">دور اللاعب X</p>
+<div id="xo"></div>
+<button onclick="resetXO()">إعادة اللعب</button>
+<button class="back" onclick="home()">رجوع</button>
+</div>
+
+<!-- Memory -->
+<div class="game" id="memory">
+<h2>🧠 لعبة الذاكرة</h2>
+<p>اكشف البطاقات وابحث عن المتطابق</p>
+<div id="memory"></div>
+<p id="memStatus"></p>
+<button onclick="initMemory()">إعادة اللعب</button>
+<button class="back" onclick="home()">رجوع</button>
+</div>
+
+<!-- RPS -->
+<div class="game" id="rps">
+<h2>✊ حجر ورقة مقص</h2>
+<p>اختر حركتك</p>
+<button onclick="playRPS('حجر')">✊ حجر</button>
+<button onclick="playRPS('ورقة')">✋ ورقة</button>
+<button onclick="playRPS('مقص')">✌️ مقص</button>
+<h3 id="rpsResult"></h3>
+<button class="back" onclick="home()">رجوع</button>
+</div>
+
+<!-- Guess -->
+<div class="game" id="guess">
+<h2>🎯 تخمين الرقم</h2>
+<p>خمن رقمًا بين 1 و100</p>
+<input type="number" id="guessInput" min="1" max="100">
+<button onclick="checkGuess()">تخمين</button>
+<p id="guessResult"></p>
+<button onclick="newGuess()">لعبة جديدة</button>
+<button class="back" onclick="home()">رجوع</button>
+</div>
+
+<!-- Brick -->
+<div class="game" id="brick">
+<h2>🧱 كسر الطوب</h2>
+<canvas id="brickCanvas" width="320" height="400"></canvas>
+<p>حرّك المضرب بإصبعك أو بالماوس</p>
+<button onclick="startBrick()">ابدأ من جديد</button>
+<button class="back" onclick="stopBrick();home()">رجوع</button>
+</div>
+
+<div class="container" id="about">
+<h2>حول الموقع</h2>
+<p>Omrani Khaled Tech موقع للألعاب المجانية والترفيه.</p>
+<p>استمتع بمجموعة متنوعة من الألعاب مباشرة من متصفحك.</p>
+</div>
 
 <footer>
 <p>© 2026 Omrani Khaled Tech</p>
-<p id="footerText">شكرًا لزيارتكم — تابعونا للمزيد من المعرفة.</p>
+<p>جميع الحقوق محفوظة</p>
 </footer>
 
 <script>
-let english=false;
-function toggleLanguage(){
-english=!english;
-document.documentElement.lang=english?"en":"ar";
-document.documentElement.dir=english?"ltr":"rtl";
-const words={
-tagline:["التكنولوجيا بين يديك، والمستقبل يبدأ اليوم","Technology in your hands, the future starts today"],
-langButton:["English","العربية"],
-nav1:["الذكاء الاصطناعي","Artificial Intelligence"],
-nav2:["أخبار العالم","World News"],
-nav3:["التطبيقات","Useful Apps"],
-nav4:["أفكار مستقبلية","Future Ideas"],
-heroTitle:["اكتشف عالم التكنولوجيا","Discover the World of Technology"],
-heroText:["معرفة جديدة، أدوات ذكية، وأفكار تصنع المستقبل.","New knowledge, smart tools, and ideas shaping the future."],
-aiTitle:["الذكاء الاصطناعي","Artificial Intelligence"],
-aiText:["تعرف على أدوات الذكاء الاصطناعي وكيف تستفيد منها في حياتك وعملك.","Discover AI tools and how to use them in your life and work."],
-worldTitle:["أخبار العالم","World News"],
-worldText:["تابع أهم الأحداث والتطورات حول العالم بمعلومات موثوقة.","Follow important events and developments around the world."],
-appsTitle:["التطبيقات المفيدة","Useful Apps"],
-appsText:["اكتشف تطبيقات الهاتف والأدوات الرقمية التي تسهّل حياتك.","Discover mobile apps and digital tools that make life easier."],
-ideasTitle:["أفكار مستقبلية","Future Ideas"],
-ideasText:["استكشف الاختراعات والابتكارات التي قد تغير عالمنا.","Explore inventions and innovations that may change our world."],
-footerText:["شكرًا لزيارتكم — تابعونا للمزيد من المعرفة.","Thank you for visiting — follow us for more knowledge."]
-};
-for(const id in words)document.getElementById(id).textContent=words[id][english?1:0];
+function showGame(id){
+ document.querySelectorAll('.game').forEach(g=>g.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
 }
+function home(){
+ stopSnake();
+ stopBrick();
+ document.querySelectorAll('.game').forEach(g=>g.classList.remove('active'));
+ document.getElementById('home').scrollIntoView({behavior:'smooth'});
+}
+function openChess(){
+ showGame('chess');
+}
+
+// 2048
+let grid2048=[],score2048=0;
+function init2048(){
+ grid2048=Array(16).fill(0);
+ score2048=0;
+ add2048();add2048();draw2048();
+}
+function add2048(){
+ let empty=grid2048.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
+ if(empty.length)grid2048[empty[Math.floor(Math.random()*empty.length)]]=Math.random()<.9?2:4;
+}
+function draw2048(){
+ let b=document.getElementById('board2048');
+ b.innerHTML='';
+ grid2048.forEach(v=>{
+  let d=document.createElement('div');
+  d.className='tile'+(v?' filled':'');
+  d.textContent=v||'';
+  b.appendChild(d);
+ });
+ document.getElementById('score2048').textContent='النقاط: '+score2048;
+}
+function move2048(dir){
+ let old=grid2048.join(',');
+ for(let i=0;i<4;i++){
+  let arr=[];
+  for(let j=0;j<4;j++){
+   let idx=dir==='left'?i*4+j:
+   dir==='right'?i*4+3-j:
+   dir==='up'?j*4+i:(3-j)*4+i;
+   arr.push(grid2048[idx]);
+  }
+  arr=arr.filter(v=>v);
+  for(let j=0;j<arr.length-1;j++){
+   if(arr[j]===arr[j+1]){
+    arr[j]*=2;score2048+=arr[j];arr.splice(j+1,1);
+   }
+  }
+  while(arr.length<4)arr.push(0);
+  for(let j=0;j<4;j++){
+   let idx=dir==='left'?i*4+j:
+   dir==='right'?i*4+3-j:
+   dir==='up'?j*4+i:(3-j)*4+i;
+   grid2048[idx]=arr[j];
+  }
+ }
+ if(old!==grid2048.join(','))add2048();
+ draw2048();
+}
+document.addEventListener('keydown',e=>{
+ let g=document.getElementById('g2048');
+ if(!g.classList.contains('active'))return;
+ if(e.key==='ArrowUp')move2048('up');
+ if(e.key==='ArrowDown')move2048('down');
+ if(e.key==='ArrowLeft')move2048('left');
+ if(e.key==='ArrowRight')move2048('right');
+});
+
+// Snake
+let snake=[],food={},snakeDir='right',snakeTimer=null,snakeScore=0;
+const sc=document.getElementById('snakeCanvas');
+const sx=sc.getContext('2d');
+function startSnake(){
+ stopSnake();
+ snake=[{x:5,y:5},{x:4,y:5},{x:3,y:5}];
+ snakeDir='right';snakeScore=0;placeFood();
+ snakeTimer=setInterval(snakeStep,130);
+}
+function stopSnake(){if(snakeTimer)clearInterval(snakeTimer);snakeTimer=null}
+function placeFood(){food={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)}}
+function snakeStep(){
+ let h={...snake[0]};
+ if(snakeDir==='up')h.y--;
+ if(snakeDir==='down')h.y++;
+ if(snakeDir==='left')h.x--;
+ if(snakeDir==='right')h.x++;
+ if(h.x<0||h.x>=15||h.y<0||h.y>=15||snake.some(s=>s.x===h.x&&s.y===h.y)){
+  stopSnake();alert('انتهت اللعبة! نقاطك: '+snakeScore);return;
+ }
+ snake.unshift(h);
+ if(h.x===food.x&&h.y===food.y){snakeScore+=10;placeFood();}
+ else snake.pop();
+ document.getElementById('snakeScore').textContent='النقاط: '+snakeScore;
+ sx.clearRect(0,0,300,300);
+ sx.fillStyle='red';sx.fillRect(food.x*20,food.y*20,18,18);
+ sx.fillStyle='#22c55e';
+ snake.forEach(s=>sx.fillRect(s.x*20,s.y*20,18,18));
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowUp'&&snakeDir!=='down')snakeDir='up';
+ if(e.key==='ArrowDown'&&snakeDir!=='up')snakeDir='down';
+ if(e.key==='ArrowLeft'&&snakeDir!=='right')snakeDir='left';
+ if(e.key==='ArrowRight'&&snakeDir!=='left')snakeDir='right';
+});
+
+// XO
+let xoBoard=[],xoTurn='X';
+function resetXO(){
+ xoBoard=Array(9).fill('');
+ xoTurn='X';
+ drawXO();
+}
+function drawXO(){
+ let el=document.getElementById('xo');
+ el.innerHTML='';
+ xoBoard.forEach((v,i)=>{
+  let b=document.createElement('button');
+  b.className='xocell';b.textContent=v;
+  b.onclick=()=>xoPlay(i);
+  el.appendChild(b);
+ });
+ document.getElementById('xoStatus').textContent='دور اللاعب '+xoTurn;
+}
+function xoPlay(i){
+ if(xoBoard[i])return;
+ xoBoard[i]=xoTurn;
+ let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ drawXO();
+ if(wins.some(w=>w.every(j=>xoBoard[j]===xoTurn))){
+  document.getElementById('xoStatus').textContent='الفائز: '+xoTurn;return;
+ }
+ if(xoBoard.every(v=>v)){
+  document.getElementById('xoStatus').textContent='تعادل';return;
+ }
+ xoTurn=xoTurn==='X'?'O':'X';
+ drawXO();
+}
+
+// Memory
+let memCards=[],memOpen=[],memFound=0,memLock=false;
+function initMemory(){
+ memCards=['🍎','🍎','🍋','🍋','🍇','🍇','🐱','🐱','⚽','⚽','🚗','🚗','🌟','🌟','🎁','🎁'];
+ memCards.sort(()=>Math.random()-.5);
+ memOpen=[];memFound=0;memLock=false;
+ drawMemory();
+}
+function drawMemory(){
+ let el=document.getElementById('memory');
+ el.innerHTML='';
+ memCards.forEach((v,i)=>{
+  let b=document.createElement('button');
+  b.className='mem';
+  b.textContent=memFound.includes(i)||memOpen.includes(i)?v:'?';
+  b.onclick=()=>memoryClick(i);
+  el.appendChild(b);
+ });
+ document.getElementById('memStatus').textContent='الأزواج: '+memFound.length/2+' من 8';
+}
+function memoryClick(i){
+ if(memLock||memOpen.includes(i)||memFound.includes(i))return;
+ memOpen.push(i);drawMemory();
+ if(memOpen.length===2){
+  if(memCards[memOpen[0]]===memCards[memOpen[1]]){
+   memFound.push(...memOpen);memOpen=[];drawMemory();
+   if(memFound.length===16)document.getElementById('memStatus').textContent='مبروك! فزت';
+  }else{
+   memLock=true;
+   setTimeout(()=>{memOpen=[];memLock=false;drawMemory()},800);
+  }
+ }
+}
+
+// Rock Paper Scissors
+function playRPS(user){
+ let opts=['حجر','ورقة','مقص'];
+ let comp=opts[Math.floor(Math.random()*3)];
+ let res=user===comp?'تعادل':
+ (user==='حجر'&&comp==='مقص'||user==='ورقة'&&comp==='حجر'||user==='مقص'&&comp==='ورقة')?'فزت!':'خسرت!';
+ document.getElementById('rpsResult').textContent='أنت: '+user+' | الكمبيوتر: '+comp+' | '+res;
+}
+
+// Guess number
+let secret=0;
+function newGuess(){
+ secret=Math.floor(Math.random()*100)+1;
+ document.getElementById('guessInput').value='';
+ document.getElementById('guessResult').textContent='ابدأ التخمين';
+}
+function checkGuess(){
+ let v=Number(document.getElementById('guessInput').value);
+ let r=document.getElementById('guessResult');
+ if(v===secret)r.textContent='صحيح! لقد فزت';
+ else if(v<secret)r.textContent='الرقم أكبر، حاول مرة أخرى';
+ else r.textContent='الرقم أصغر، حاول مرة أخرى';
+}
+
+// Brick Breaker
+let brickTimer=null,ballX=160,ballY=300,ballDX=3,ballDY=-3,paddleX=120,bricks=[];
+const bc=document.getElementById('brickCanvas');
+const bx=bc.getContext('2d');
+function startBrick(){
+ stopBrick();
+ ballX=160;ballY=300;ballDX=3;ballDY=-3;paddleX=120;
+ bricks=[];
+ for(let r=0;r<5;r++)for(let c=0;c<7;c++)bricks.push({x:5+c*45,y:35+r*22,on:true});
+ brickTimer=setInterval(brickStep,20);
+}
+function stopBrick(){if(brickTimer)clearInterval(brickTimer);brickTimer=null}
+bc.addEventListener('mousemove',e=>{
+ let rect=bc.getBoundingClientRect();
+ paddleX=(e.clientX-rect.left)*(bc.width/rect.width)-40;
+});
+bc.addEventListener('touchmove',e=>{
+ let rect=bc.getBoundingClientRect();
+ paddleX=(e.touches[0].clientX-rect.left)*(bc.width/rect.width)-40;
+ e.preventDefault();
+},{passive:false});
+function brickStep(){
+ bx.clearRect(0,0,320,400);
+ bricks.forEach(b=>{
+  if(b.on){bx.fillStyle='#f59e0b';bx.fillRect(b.x,b.y,40,17);}
+ });
+ bx.fillStyle='#38bdf8';bx.fillRect(paddleX,370,80,12);
+ bx.fillStyle='white';bx.beginPath();bx.arc(ballX,ballY,7,0,Math.PI*2);bx.fill();
+ ballX+=ballDX;ballY+=ballDY;
+ if(ballX<7||ballX>313)ballDX*=-1;
+ if(ballY<7)ballDY*=-1;
+ if(ballY>360&&ballX>paddleX&&ballX<paddleX+80)ballDY=-Math.abs(ballDY);
+ bricks.forEach(b=>{
+  if(b.on&&ballX>b.x&&ballX<b.x+40&&ballY>b.y&&ballY<b.y+17){b.on=false;ballDY*=-1;}
+ });
+ if(ballY>400){stopBrick();alert('انتهت اللعبة! ابدأ من جديد');}
+ if(bricks.every(b=>!b.on)){stopBrick();alert('مبروك! كسرت كل الطوب');}
+}
+init2048();
+resetXO();
+initMemory();
+newGuess();
 </script>
-</body> <section>
-<h2>مقال جديد: العمل والربح عبر الإنترنت في 2026</h2>
-<p>تعرف على 7 منصات تساعدك على بدء العمل عبر الإنترنت.</p>
-<a href="online-work.html">اقرأ المقال الآن</a>
-</section> <div style="text-align:center;padding:25px;background:#eaf2ff;margin:20px;border-radius:12px">
-<h2>مقال جديد</h2>
-<p>كيف تستفيد من الذكاء الاصطناعي في العمل والربح عبر الإنترنت؟</p>
-<a href="ai-earning.html">اقرأ المقال الآن</a>
-</div> <div style="text-align:center;padding:25px;background:#eaf2ff;margin:20px;border-radius:12px">
-<h2>مقالاتنا الجديدة</h2>
-<p>اكتشف أفضل أدوات الذكاء الاصطناعي في 2026</p>
-<a href="ai-tools.html">اقرأ المقال الآن</a>
-</div> <div style="text-align:center;padding:20px;background:#eaf2ff;margin:20px;border-radius:12px">
-<h2>تواصل معنا</h2>
-<p>البريد الإلكتروني:</p>
-<a href="mailto:omranikhaled17001@gmail.com">omranikhaled17001@gmail.com</a>
-</div> <div style="text-align:center;padding:25px;background:#eaf2ff;margin:20px;border-radius:12px">
-<h2>روابط الموقع</h2>
-<a href="about.html">من نحن</a> |
-<a href="privacy.html">سياسة الخصوصية</a> |
-<a href="contact.html">اتصل بنا</a>
-</div><section dir="rtl" style="padding:20px; margin:20px auto; max-width:900px; line-height:1.8;">
-<h2>7 أدوات ذكاء اصطناعي تغيّر حياتك في 2026</h2>
-<p>اكتشف أدوات ذكية تساعدك على التعلم والعمل والإبداع:</p>
-<ol>
-<li><b>ChatGPT:</b> للكتابة والتعلم والإجابة عن الأسئلة.</li>
-<li><b>Google Gemini:</b> للمساعدة في البحث والأفكار.</li>
-<li><b>Canva:</b> لتصميم الصور والمنشورات.</li>
-<li><b>Microsoft Copilot:</b> للمساعدة في العمل والإنتاجية.</li>
-<li><b>Perplexity:</b> للبحث مع عرض المصادر.</li>
-<li><b>Adobe Firefly:</b> لإنشاء الصور والتصاميم.</li>
-<li><b>DeepL:</b> لترجمة النصوص.</li>
-</ol>
-<hr>
-<h2 dir="ltr">7 AI Tools That Can Change Your Life in 2026</h2>
-<p dir="ltr">Discover useful AI tools for learning, work and creativity:</p>
-<ol dir="ltr">
-<li><b>ChatGPT:</b> Writing, learning and answering questions.</li>
-<li><b>Google Gemini:</b> Research and ideas.</li>
-<li><b>Canva:</b> Creating designs and posts.</li>
-<li><b>Microsoft Copilot:</b> Work and productivity.</li>
-<li><b>Perplexity:</b> Research with sources.</li>
-<li><b>Adobe Firefly:</b> AI image creation.</li>
-<li><b>DeepL:</b> Text translation.</li>
-</ol>
-</section>
+
+</body>
 </html>
-<a href="free-ai-tools.html">الأدوات الذكية المجانية 2026</a>
